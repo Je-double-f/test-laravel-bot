@@ -1,0 +1,12 @@
+name: monitor-bot
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: dockerfile
+    environment:
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:?Set TELEGRAM_TOKEN in the bot .env}
+      BOT_API_KEY: ${BOT_API_KEY:?Set the service key issued by the backend}
+      API_BASE_URL: ${API_BASE_URL:?Set the complete API URL including /api/v1}
+      FALLBACK_CHAT_IDS: ${FALLBACK_CHAT_IDS:-}
+    restart: unless-stopped

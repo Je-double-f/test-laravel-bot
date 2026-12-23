@@ -1,0 +1,9 @@
+services:
+  bot:
+    networks:
+      rest: {}
+
+networks:
+  rest:
+    external: true
+    name: monitor-rest-v1
